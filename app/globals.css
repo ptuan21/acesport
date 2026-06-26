@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   AceSport design tokens
+   - ONE theme: light, locked (no section inverts to dark mode mid-page).
+     The hero sits on a photographic background, which is not a theme flip.
+   - ONE accent: emerald (ties to "Thịnh Vượng" / prosperity). Locked.
+   - ONE shape scale: pills for interactive, rounded-2xl for cards.
+   =========================================================================== */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  /* Neutral base = zinc. Accent = emerald. */
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-900: #064e3b;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchored scrolls so the sticky nav never covers section headings. */
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: #fafafa; /* zinc-50 */
+  color: #18181b; /* zinc-900 */
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
